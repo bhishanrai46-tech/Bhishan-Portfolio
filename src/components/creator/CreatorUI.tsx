@@ -125,6 +125,7 @@ function AddMenu({ onClose }: { onClose: () => void }) {
     ["Heading", templates.block.h2],
     ["Quote", templates.block.quote],
     ["Image", templates.block.image],
+    ["Photo row / columns", templates.block.gallery],
     ["YouTube video", templates.block.video],
     ["Button / link", templates.block.button],
     ["Divider line", templates.block.divider],

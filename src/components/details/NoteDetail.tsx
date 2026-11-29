@@ -28,7 +28,7 @@ export function NoteDetail({ slug }: { slug: string }) {
         </div>
       </section>
       <article className="bg-paper py-16 md:py-24">
-        <div className="mx-auto max-w-3xl px-6 md:px-10">
+        <div className="mx-auto max-w-5xl px-6 md:px-10">
           <Blocks path={`${base}.blocks`} />
         </div>
       </article>

@@ -43,7 +43,7 @@ export function SectionExtras({ id }: { id: SectionId }) {
   if (idx < 0 || (!editing && blocks.length === 0)) return null;
   return (
     <section id="page-extras" className="bg-paper-2 py-16 text-ink md:py-24">
-      <div className="mx-auto max-w-3xl px-6 md:px-10">
+      <div className="mx-auto max-w-5xl px-6 md:px-10">
         {editing && <p className="eyebrow mb-6 text-bronze-deep">Extra content for this page. Add text, images, videos and buttons below.</p>}
         <Blocks path={`sections.${idx}.blocks`} />
       </div>

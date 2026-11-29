@@ -84,3 +84,21 @@ export function fontsHref(raw: Theme): string | null {
   if (!specs.length) return null;
   return `https://fonts.googleapis.com/css2?${specs.map((s) => `family=${s}`).join("&")}&display=swap`;
 }
+
+/** Every font a block can use (headings and body fonts together, no duplicates). */
+export const ALL_FONTS: FontOption[] = [...HEADING_FONTS, ...BODY_FONTS].filter((f, i, a) => a.findIndex((g) => g.name === f.name) === i);
+
+/** The font name if it is one of ours, else "" (stored content can never inject CSS). */
+export const knownFont = (name: unknown): string => ALL_FONTS.find((f) => f.name === name)?.name ?? "";
+
+export function fontStack(name: string): string {
+  const n = knownFont(name);
+  if (!n) return "";
+  const serif = /Serif|Playfair|Cormorant|Fraunces|Lora/.test(n);
+  return `"${n === "Inter" ? "Inter Variable" : n}",${serif ? "Georgia,serif" : "ui-sans-serif,system-ui,sans-serif"}`;
+}
+
+export function fontHref(name: string): string | null {
+  const g = ALL_FONTS.find((f) => f.name === name)?.google;
+  return g ? `https://fonts.googleapis.com/css2?family=${g}&display=swap` : null;
+}

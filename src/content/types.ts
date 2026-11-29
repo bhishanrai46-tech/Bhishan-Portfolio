@@ -1,8 +1,11 @@
+export type Shape = "auto" | "square" | "landscape" | "wide" | "portrait";
+
 export type Block =
-  | { type: "h2" | "p" | "quote"; text: string }
-  | { type: "image"; src: string; caption: string }
+  | { type: "h2" | "p" | "quote"; text: string; font?: string }
+  | { type: "image"; src: string; caption: string; width?: "s" | "m" | "l" | "full"; shape?: Shape; fit?: "cover" | "contain" }
+  | { type: "gallery"; columns?: 1 | 2 | 3 | 4; shape?: Shape; fit?: "cover" | "contain"; images: { src: string; caption: string }[] }
   | { type: "video"; url: string; caption: string }
-  | { type: "button"; label: string; href: string }
+  | { type: "button"; label: string; href: string; font?: string }
   | { type: "divider" };
 
 export type SectionId =

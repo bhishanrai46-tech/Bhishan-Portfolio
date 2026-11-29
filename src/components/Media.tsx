@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ImagePlus, Trash2 } from "lucide-react";
+import type { Shape } from "@/content/types";
 import { safeSrc } from "@/lib/url";
 import { useContent } from "./edit/ContentProvider";
 
@@ -16,6 +17,8 @@ export function Media({
   label = "Photo",
   className = "",
   priority,
+  shape,
+  fit = "cover",
 }: {
   src?: string;
   path?: string; // content path of the image address, enables uploading
@@ -23,12 +26,16 @@ export function Media({
   label?: string;
   className?: string;
   priority?: boolean;
+  shape?: Shape; // picture shape; "auto" keeps the photo's own proportions
+  fit?: "cover" | "contain"; // cover fills the shape (may crop), contain shows the whole photo
 }) {
   const { editing, set, upload } = useContent();
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const url = safeSrc(src);
+  const natural = shape === "auto" && !!url;
+  const shapeClass = shape === "square" ? "aspect-square" : shape === "landscape" ? "aspect-[4/3]" : shape === "portrait" ? "aspect-[3/4]" : shape === "wide" ? "aspect-video" : shape === "auto" && !url ? "aspect-[4/3]" : "";
 
   async function onFile(file?: File) {
     if (!file || !path) return;
@@ -45,7 +52,7 @@ export function Media({
   }
 
   return (
-    <div className={`relative overflow-hidden bg-ink-2 ${className}`}>
+    <div className={`relative overflow-hidden ${natural ? "" : "bg-ink-2"} ${shapeClass} ${className}`}>
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -54,7 +61,7 @@ export function Media({
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
+          className={natural ? "block h-auto w-full" : `absolute inset-0 h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"}`}
         />
       ) : (
         <div

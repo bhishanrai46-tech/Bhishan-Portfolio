@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Download, Menu, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Download, Menu, X } from "lucide-react";
 import { ELink } from "./edit/ELink";
 import { useContent } from "./edit/ContentProvider";
 import { useNavItems } from "./useNav";
@@ -41,14 +41,25 @@ export function Nav() {
           {items.map((n) => {
             const on = n.href === "/" ? pathname === "/" : pathname === n.href || pathname.startsWith(`${n.href}/`);
             return (
-              <a
-                key={n.href}
-                href={n.href}
-                aria-current={on ? "page" : undefined}
-                className={`text-sm transition-colors hover:text-paper ${on ? "text-paper" : "text-muted-dark"}`}
-              >
-                {n.label}
-              </a>
+              <span key={n.href} className="relative">
+                <a
+                  href={n.href}
+                  aria-current={on ? "page" : undefined}
+                  className={`text-sm transition-colors hover:text-paper ${on ? "text-paper" : "text-muted-dark"}`}
+                >
+                  {n.label}
+                </a>
+                {editing && n.kind !== "home" && (
+                  <span data-creator-ui className="absolute left-1/2 top-full mt-2 flex -translate-x-1/2 border border-white/25 bg-[#0b0c0d]">
+                    <button type="button" aria-label={`Move ${n.label} earlier`} disabled={!items.canMove(n, -1)} onClick={() => items.moveItem(n, -1)} className="px-1.5 py-1 text-white hover:bg-[#c8956a] hover:text-[#0b0c0d] disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white">
+                      <ChevronLeft size={14} />
+                    </button>
+                    <button type="button" aria-label={`Move ${n.label} later`} disabled={!items.canMove(n, 1)} onClick={() => items.moveItem(n, 1)} className="px-1.5 py-1 text-white hover:bg-[#c8956a] hover:text-[#0b0c0d] disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white">
+                      <ChevronRight size={14} />
+                    </button>
+                  </span>
+                )}
+              </span>
             );
           })}
         </nav>
@@ -71,10 +82,20 @@ export function Nav() {
         <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-ink px-6 pb-24 pt-6 lg:hidden">
           <ul className="space-y-1">
             {items.map((n) => (
-              <li key={n.href}>
-                <a href={n.href} onClick={() => setOpen(false)} className="display block border-b border-line-dark py-4 text-4xl text-paper">
+              <li key={n.href} className="flex items-center justify-between border-b border-line-dark">
+                <a href={n.href} onClick={() => setOpen(false)} className="display block flex-1 py-4 text-4xl text-paper">
                   {n.label}
                 </a>
+                {editing && n.kind !== "home" && (
+                  <span data-creator-ui className="flex gap-1">
+                    <button type="button" aria-label={`Move ${n.label} earlier`} disabled={!items.canMove(n, -1)} onClick={() => items.moveItem(n, -1)} className="border border-white/25 p-2 text-white disabled:opacity-30">
+                      <ChevronUp size={16} />
+                    </button>
+                    <button type="button" aria-label={`Move ${n.label} later`} disabled={!items.canMove(n, 1)} onClick={() => items.moveItem(n, 1)} className="border border-white/25 p-2 text-white disabled:opacity-30">
+                      <ChevronDown size={16} />
+                    </button>
+                  </span>
+                )}
               </li>
             ))}
           </ul>
