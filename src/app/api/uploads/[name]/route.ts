@@ -1,6 +1,6 @@
 import { readLocalUpload } from "@/content/store";
 
-/** Serves uploads when running on your own computer. On Vercel, files are served from Blob storage instead. */
+/** Serves uploaded files (from Blob storage on Vercel, or .data/ locally) through this site. */
 const TYPES: Record<string, string> = {
   jpg: "image/jpeg",
   png: "image/png",

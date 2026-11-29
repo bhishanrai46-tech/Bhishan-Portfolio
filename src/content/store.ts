@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { cache } from "react";
-import { del, list, put } from "@vercel/blob";
+import { del, head, list, put } from "@vercel/blob";
 import { sanitizeContent } from "./sanitize";
 import type { Content } from "./types";
 
@@ -61,8 +61,8 @@ export async function saveContent(content: Content): Promise<void> {
 
 export async function saveUpload(bytes: Buffer, name: string, mime: string): Promise<string> {
   if (useBlob) {
-    const blob = await put(`uploads/${name}`, bytes, { access: "public", addRandomSuffix: false, contentType: mime });
-    return blob.url;
+    await put(`uploads/${name}`, bytes, { access: "public", addRandomSuffix: false, contentType: mime });
+    return `/api/uploads/${name}`; // served through this site, not the storage address
   }
   if (onVercel) throw new StorageNotConfigured();
   await fs.mkdir(UPLOAD_DIR, { recursive: true });
@@ -72,6 +72,11 @@ export async function saveUpload(bytes: Buffer, name: string, mime: string): Pro
 
 export async function readLocalUpload(name: string): Promise<Buffer | null> {
   try {
+    if (useBlob) {
+      const meta = await head(`uploads/${name}`);
+      const res = await fetch(meta.url, { cache: "no-store" });
+      return res.ok ? Buffer.from(await res.arrayBuffer()) : null;
+    }
     return await fs.readFile(path.join(UPLOAD_DIR, name));
   } catch {
     return null;

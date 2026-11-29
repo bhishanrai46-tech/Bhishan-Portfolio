@@ -10,6 +10,9 @@ export function safeHref(href: unknown): string {
 export function safeSrc(src: unknown): string {
   const v = typeof src === "string" ? src.trim() : "";
   if (v.startsWith("/") && !v.startsWith("//")) return v;
+  // Photos stored in Blob are shown through this site, which is more reliable than the storage address.
+  const blob = /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/uploads\/([a-f0-9]{16}\.[a-z]+)$/i.exec(v);
+  if (blob) return `/api/uploads/${blob[1]}`;
   if (/^https:\/\//i.test(v)) return v;
   return "";
 }
