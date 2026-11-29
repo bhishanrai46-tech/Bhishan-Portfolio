@@ -291,6 +291,8 @@ function SitePanel() {
       {field("Email", "site.email")}
       {field("LinkedIn address", "site.linkedin")}
       {field("GitHub address", "site.github")}
+      {field("YouTube address", "site.youtube")}
+      {field("Instagram address", "site.instagram")}
       {field("Search-engine description", "site.description", true)}
       <Label>CV / resume file</Label>
       <p className="mb-2 break-all text-xs text-white/50">{get<string>("site.cv")}</p>

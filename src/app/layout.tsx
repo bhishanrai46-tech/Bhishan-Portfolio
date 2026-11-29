@@ -34,7 +34,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     worksFor: { "@type": "Organization", name: "Trafalgar Group" },
     address: { "@type": "PostalAddress", addressLocality: "Sydney", addressCountry: "AU" },
     url: siteUrl(),
-    sameAs: [site.linkedin, site.github].filter(Boolean),
+    sameAs: [site.linkedin, site.github, site.youtube, site.instagram].filter(Boolean),
   }).replace(/</g, "\\u003c");
 
   return (

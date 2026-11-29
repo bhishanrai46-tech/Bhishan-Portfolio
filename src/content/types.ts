@@ -86,6 +86,8 @@ export type Content = {
     email: string;
     linkedin: string;
     github: string;
+    youtube: string;
+    instagram: string;
     cv: string;
     portrait: string;
   };

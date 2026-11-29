@@ -22,9 +22,27 @@ function LinkedInIcon() {
   );
 }
 
+function YouTubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden>
+      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function Socials() {
   const { content } = useContent();
-  const { linkedin, github, email } = content.site;
+  const { linkedin, github, youtube, instagram, email } = content.site;
   return (
     <ul className="flex gap-3">
       {linkedin && (
@@ -38,6 +56,20 @@ export function Socials() {
         <li>
           <a href={safeHref(github)} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={cls}>
             <GitHubIcon />
+          </a>
+        </li>
+      )}
+      {youtube && (
+        <li>
+          <a href={safeHref(youtube)} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className={cls}>
+            <YouTubeIcon />
+          </a>
+        </li>
+      )}
+      {instagram && (
+        <li>
+          <a href={safeHref(instagram)} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={cls}>
+            <InstagramIcon />
           </a>
         </li>
       )}

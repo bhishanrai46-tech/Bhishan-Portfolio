@@ -54,6 +54,20 @@ export function Contact() {
                     </a>
                   </p>
                 )}
+                {site.youtube && (
+                  <p>
+                    <a href={safeHref(site.youtube)} target="_blank" rel="noopener noreferrer" className="hover:text-paper">
+                      {site.youtube.replace(/^https?:\/\/(www\.)?/, "")}
+                    </a>
+                  </p>
+                )}
+                {site.instagram && (
+                  <p>
+                    <a href={safeHref(site.instagram)} target="_blank" rel="noopener noreferrer" className="hover:text-paper">
+                      {site.instagram.replace(/^https?:\/\/(www\.)?/, "")}
+                    </a>
+                  </p>
+                )}
               </dd>
             </div>
             <div>
