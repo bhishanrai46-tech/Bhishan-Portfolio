@@ -10,9 +10,11 @@ import { Education } from "./Education";
 import { Experience } from "./Experience";
 import { Interests } from "./Interests";
 import { Journey } from "./Journey";
+import { Blocks } from "./Blocks";
 import { Notes } from "./Notes";
 import { Projects } from "./Projects";
 import { Skills } from "./Skills";
+import { useContent } from "./edit/ContentProvider";
 
 const registry: Record<SectionId, ComponentType> = {
   about: About,
@@ -31,4 +33,20 @@ const registry: Record<SectionId, ComponentType> = {
 /** Renders one section as the content of its own page. */
 export function SectionView({ id }: { id: SectionId }) {
   return createElement(registry[id]);
+}
+
+/** Extra text, images, videos and buttons you add to a section's page. Empty and invisible for visitors until used. */
+export function SectionExtras({ id }: { id: SectionId }) {
+  const { content, editing } = useContent();
+  const idx = content.sections.findIndex((s) => s.id === id);
+  const blocks = content.sections[idx]?.blocks ?? [];
+  if (idx < 0 || (!editing && blocks.length === 0)) return null;
+  return (
+    <section id="page-extras" className="bg-paper-2 py-16 text-ink md:py-24">
+      <div className="mx-auto max-w-3xl px-6 md:px-10">
+        {editing && <p className="eyebrow mb-6 text-bronze-deep">Extra content for this page. Add text, images, videos and buttons below.</p>}
+        <Blocks path={`sections.${idx}.blocks`} />
+      </div>
+    </section>
+  );
 }

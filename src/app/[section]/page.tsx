@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
-import { SectionView } from "@/components/Sections";
+import { SectionExtras, SectionView } from "@/components/Sections";
 import { getContent } from "@/content/store";
 import { isCreator } from "@/lib/auth";
 import type { SectionId } from "@/content/types";
@@ -31,6 +31,7 @@ export default async function SectionPage({ params }: { params: Promise<Params> 
       <Nav />
       <main id="main" className="pt-16">
         <SectionView id={section as SectionId} />
+        <SectionExtras id={section as SectionId} />
       </main>
       <Footer />
     </>

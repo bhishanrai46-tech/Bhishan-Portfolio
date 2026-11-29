@@ -36,3 +36,17 @@ export function uniqueSlug(base: string, taken: string[]): string {
   while (taken.includes(slug)) slug = `${slugify(base)}-${n++}`;
   return slug;
 }
+
+/** The 11-character id of a YouTube link (watch, youtu.be, shorts, embed), or "". */
+export function youtubeId(url: unknown): string {
+  const v = typeof url === "string" ? url.trim() : "";
+  const m = /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#/]|$)/.exec(v);
+  return m ? m[1] : "";
+}
+
+/** Start time in seconds from a link such as ...&t=1154s, or 0. */
+export function youtubeStart(url: unknown): number {
+  const v = typeof url === "string" ? url : "";
+  const m = /[?&#](?:t|start)=(\d{1,6})/.exec(v);
+  return m ? Number(m[1]) : 0;
+}

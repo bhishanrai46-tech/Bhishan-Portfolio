@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ArrowDown,
   ArrowUp,
@@ -21,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { BODY_FONTS, defaultTheme, HEADING_FONTS } from "@/content/theme";
+import { templates } from "@/content/templates";
 import { useContent } from "../edit/ContentProvider";
 
 const bar = "flex items-center gap-1.5 whitespace-nowrap px-3 py-2 text-sm transition-colors hover:bg-white/10 disabled:opacity-40";
@@ -29,6 +31,7 @@ const small = "flex h-8 w-8 items-center justify-center border border-white/20 h
 
 export function CreatorUI() {
   const { creator, preview, setPreview, panel, setPanel, dirty, save, saveState, discard, logout } = useContent();
+  const [addOpen, setAddOpen] = useState(false);
   if (!creator) return null;
 
   const tab = (id: Exclude<typeof panel, null>, label: string, icon: ReactNode) => (
@@ -40,6 +43,7 @@ export function CreatorUI() {
   return (
     <div data-creator-ui className="text-[#f5f4f0]">
       {panel && !preview && <Drawer />}
+      {addOpen && !preview && <AddMenu onClose={() => setAddOpen(false)} />}
       <div className="pointer-events-none fixed inset-x-0 bottom-3 z-[90] flex justify-center px-2">
         <div role="toolbar" aria-label="Creator tools" className="pointer-events-auto flex max-w-full items-center overflow-x-auto border border-white/20 bg-[#0b0c0d] shadow-2xl">
           <button type="button" className={`${bar} ${!preview ? "bg-[#c8956a] text-[#0b0c0d] hover:bg-[#c8956a]" : ""}`} onClick={() => setPreview(false)}>
@@ -47,6 +51,9 @@ export function CreatorUI() {
           </button>
           <button type="button" className={`${bar} ${preview ? "bg-[#c8956a] text-[#0b0c0d] hover:bg-[#c8956a]" : ""}`} onClick={() => { setPreview(true); setPanel(null); }}>
             <Eye size={16} /> <span className="hidden sm:inline">Visitor view</span>
+          </button>
+          <button type="button" className={`${bar} ${addOpen ? "bg-white/15" : ""}`} onClick={() => { setAddOpen((v) => !v); setPanel(null); }} aria-expanded={addOpen} disabled={preview}>
+            <Plus size={16} /> <span>Add</span>
           </button>
           <span className="mx-1 h-6 w-px bg-white/20" />
           {tab("design", "Design", <Palette size={16} />)}
@@ -76,6 +83,72 @@ export function CreatorUI() {
           Viewing as a visitor. Click to edit
         </button>
       )}
+    </div>
+  );
+}
+
+/** The "+ Add" menu: new pages, and new text, images, videos and buttons on the page you're looking at. */
+function AddMenu({ onClose }: { onClose: () => void }) {
+  const { content, add, createEntry } = useContent();
+  const pathname = usePathname();
+  const parts = pathname.split("/").filter(Boolean);
+  let target = "";
+  let where = "";
+  if (parts.length === 1) {
+    const i = content.sections.findIndex((x) => x.id === parts[0]);
+    if (i >= 0) {
+      target = `sections.${i}.blocks`;
+      where = content.sections[i].label;
+    }
+  } else if (parts[0] === "p" && parts[1]) {
+    const i = content.pages.findIndex((x) => x.slug === parts[1]);
+    if (i >= 0) {
+      target = `pages.${i}.blocks`;
+      where = content.pages[i].title;
+    }
+  } else if (parts[0] === "notes" && parts[1]) {
+    const i = content.notes.findIndex((x) => x.slug === parts[1]);
+    if (i >= 0) {
+      target = `notes.${i}.blocks`;
+      where = content.notes[i].title;
+    }
+  }
+
+  const put = (item: unknown) => {
+    add(target, structuredClone(item));
+    onClose();
+    setTimeout(() => document.querySelector("[data-blocks-end]")?.scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+  };
+  const row = "flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm hover:bg-white/10 disabled:opacity-40 disabled:hover:bg-transparent";
+  const items: [string, unknown][] = [
+    ["Text", templates.block.p],
+    ["Heading", templates.block.h2],
+    ["Quote", templates.block.quote],
+    ["Image", templates.block.image],
+    ["YouTube video", templates.block.video],
+    ["Button / link", templates.block.button],
+    ["Divider line", templates.block.divider],
+  ];
+  return (
+    <div role="menu" aria-label="Add" className="fixed bottom-16 left-1/2 z-[95] max-h-[70vh] w-[min(92vw,340px)] -translate-x-1/2 overflow-y-auto border border-white/20 bg-[#151719] shadow-2xl">
+      <p className="px-3 pb-1 pt-3 text-[0.65rem] uppercase tracking-widest text-white/50">New page</p>
+      <button type="button" className={row} onClick={() => { onClose(); void createEntry("page"); }}>
+        <FileText size={15} /> Blank page (with its own link)
+      </button>
+      <button type="button" className={row} onClick={() => { onClose(); void createEntry("project"); }}>
+        <Layers size={15} /> Project page
+      </button>
+      <button type="button" className={row} onClick={() => { onClose(); void createEntry("note"); }}>
+        <Pencil size={15} /> Article
+      </button>
+      <p className="border-t border-white/10 px-3 pb-1 pt-3 text-[0.65rem] uppercase tracking-widest text-white/50">{target ? `Add to “${where}”` : "Add to this page"}</p>
+      {!target && <p className="px-3 pb-3 text-xs leading-relaxed text-white/50">Open one of your pages (About, Experience, a custom page…) to add content to it. Home and project pages have their own fields.</p>}
+      {target &&
+        items.map(([label, item]) => (
+          <button key={label} type="button" className={row} onClick={() => put(item)}>
+            <Plus size={15} /> {label}
+          </button>
+        ))}
     </div>
   );
 }

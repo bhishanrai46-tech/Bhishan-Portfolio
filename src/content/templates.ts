@@ -27,6 +27,9 @@ export const templates = {
     p: { type: "p", text: "New paragraph. Click to edit." } as Block,
     quote: { type: "quote", text: "A quote or key idea." } as Block,
     image: { type: "image", src: "", caption: "Caption" } as Block,
+    video: { type: "video", url: "", caption: "" } as Block,
+    button: { type: "button", label: "Button text", href: "" } as Block,
+    divider: { type: "divider" } as Block,
   },
   project: (slug: string, number: string): Project => ({
     slug,

@@ -1,6 +1,9 @@
 export type Block =
   | { type: "h2" | "p" | "quote"; text: string }
-  | { type: "image"; src: string; caption: string };
+  | { type: "image"; src: string; caption: string }
+  | { type: "video"; url: string; caption: string }
+  | { type: "button"; label: string; href: string }
+  | { type: "divider" };
 
 export type SectionId =
   | "about"
@@ -23,6 +26,7 @@ export type SectionMeta = {
   eyebrow: string;
   title: string;
   intro: string;
+  blocks?: Block[]; // extra text, images, videos and buttons added under the section
 };
 
 export type Theme = {

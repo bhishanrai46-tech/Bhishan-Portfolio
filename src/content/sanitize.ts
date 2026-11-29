@@ -27,7 +27,7 @@ export function sanitizeContent(raw: unknown): Content {
     (s): s is SectionMeta => isObj(s) && known.some((k) => k.id === s.id),
   );
   for (const k of known) if (!saved.some((s) => s.id === k.id)) saved.push(structuredClone(k));
-  out.sections = saved;
+  out.sections = saved.map((s) => ({ ...s, blocks: Array.isArray(s.blocks) ? s.blocks : [] }));
 
   // A wrong channel address was briefly the default; replace it if it was saved.
   const site = out.site as Record<string, unknown>;
