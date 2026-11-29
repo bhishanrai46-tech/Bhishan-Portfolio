@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   return [
     { url: base(), lastModified: now, priority: 1 },
+    ...c.sections.filter((s) => s.visible).map((s) => ({ url: `${base()}/${s.id}`, lastModified: now, priority: 0.8 })),
     ...c.projects.map((p) => ({ url: `${base()}/projects/${p.slug}`, lastModified: now, priority: 0.7 })),
     ...c.notes.map((n) => ({ url: `${base()}/notes/${n.slug}`, lastModified: now, priority: 0.5 })),
     ...c.pages.map((p) => ({ url: `${base()}/p/${p.slug}`, lastModified: now, priority: 0.5 })),

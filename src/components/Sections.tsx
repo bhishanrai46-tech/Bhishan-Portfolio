@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, Fragment, type ComponentType } from "react";
+import { createElement, type ComponentType } from "react";
 import type { SectionId } from "@/content/types";
 import { About } from "./About";
 import { Achievements } from "./Achievements";
@@ -13,7 +13,6 @@ import { Journey } from "./Journey";
 import { Notes } from "./Notes";
 import { Projects } from "./Projects";
 import { Skills } from "./Skills";
-import { useContent } from "./edit/ContentProvider";
 
 const registry: Record<SectionId, ComponentType> = {
   about: About,
@@ -29,14 +28,7 @@ const registry: Record<SectionId, ComponentType> = {
   contact: Contact,
 };
 
-/** Renders the home page sections in the order set in the Sections panel. */
-export function Sections() {
-  const { content } = useContent();
-  return (
-    <>
-      {content.sections.map((s) => (
-        <Fragment key={s.id}>{createElement(registry[s.id])}</Fragment>
-      ))}
-    </>
-  );
+/** Renders one section as the content of its own page. */
+export function SectionView({ id }: { id: SectionId }) {
+  return createElement(registry[id]);
 }

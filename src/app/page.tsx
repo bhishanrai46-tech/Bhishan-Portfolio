@@ -1,15 +1,15 @@
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
+import { HomeIndex } from "@/components/HomeIndex";
 import { Nav } from "@/components/Nav";
-import { Sections } from "@/components/Sections";
 
 export default function Home() {
   return (
     <>
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
-        <Sections />
+        <HomeIndex />
       </main>
       <Footer />
     </>

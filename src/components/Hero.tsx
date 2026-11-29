@@ -35,10 +35,10 @@ export function Hero() {
           </Reveal>
           <Reveal delay={0.24}>
             <div className="mt-9 flex flex-wrap gap-3">
-              <ELink href="#projects" className="bg-bronze px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-paper">
+              <ELink href="/projects" className="bg-bronze px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-paper">
                 <T path="hero.primary" placeholder="Button" />
               </ELink>
-              <ELink href="#about" className="border border-line-dark px-6 py-3.5 text-sm text-paper transition-colors hover:border-paper">
+              <ELink href="/about" className="border border-line-dark px-6 py-3.5 text-sm text-paper transition-colors hover:border-paper">
                 <T path="hero.secondary" placeholder="Button" />
               </ELink>
               <ELink href={site.cv} download className="inline-flex items-center gap-2 border border-line-dark px-6 py-3.5 text-sm text-paper transition-colors hover:border-paper">
@@ -56,7 +56,7 @@ export function Hero() {
         </Reveal>
       </div>
 
-      <a href="#about" aria-label="Scroll to About" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted-dark transition-colors hover:text-paper md:flex">
+      <a href="#explore" aria-label="Scroll to the page list" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted-dark transition-colors hover:text-paper md:flex">
         <span className="eyebrow">{labels.scroll}</span>
         <ArrowDown size={16} className="animate-bounce" aria-hidden />
       </a>

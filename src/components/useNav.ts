@@ -6,8 +6,8 @@ import { useContent } from "./edit/ContentProvider";
 export function useNavItems() {
   const { content } = useContent();
   return [
-    { label: "Home", href: "/#home" },
-    ...content.sections.filter((s) => s.nav && s.visible).map((s) => ({ label: s.label, href: `/#${s.id}` })),
+    { label: "Home", href: "/" },
+    ...content.sections.filter((s) => s.nav && s.visible).map((s) => ({ label: s.label, href: `/${s.id}` })),
     ...content.pages.filter((p) => p.showInNav && !p.draft).map((p) => ({ label: p.title, href: `/p/${p.slug}` })),
   ];
 }

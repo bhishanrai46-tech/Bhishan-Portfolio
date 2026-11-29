@@ -24,7 +24,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
     <>
       <section className="on-dark bg-ink pb-16 pt-32 text-paper md:pt-40">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-muted-dark hover:text-paper">
+          <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-muted-dark hover:text-paper">
             <ArrowLeft size={16} aria-hidden /> {labels.allProjects}
           </Link>
           <p className="eyebrow mt-10 text-bronze">

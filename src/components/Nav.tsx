@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Download, Menu, X } from "lucide-react";
 import { ELink } from "./edit/ELink";
 import { useContent } from "./edit/ContentProvider";
@@ -12,7 +13,7 @@ export function Nav() {
   const { site, labels } = content;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("home");
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -20,21 +21,6 @@ export function Nav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const ids = items.map((n) => n.href.split("#")[1]).filter(Boolean).join(",");
-  useEffect(() => {
-    const els = ids
-      .split(",")
-      .map((id) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
-    if (!els.length) return;
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [ids]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -44,22 +30,22 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? "border-b border-line-dark bg-ink/90 backdrop-blur" : "bg-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open || pathname !== "/" ? "border-b border-line-dark bg-ink/90 backdrop-blur" : "bg-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10">
-        <a href="/#home" className="display text-2xl text-paper" aria-label={`${site.name}, home`}>
+        <a href="/" className="display text-2xl text-paper" aria-label={`${site.name}, home`}>
           {site.shortName}
           <span className="text-bronze">.</span>
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
           {items.map((n) => {
-            const id = n.href.split("#")[1];
+            const on = n.href === "/" ? pathname === "/" : pathname === n.href || pathname.startsWith(`${n.href}/`);
             return (
               <a
                 key={n.href}
                 href={n.href}
-                aria-current={active === id ? "true" : undefined}
-                className={`text-sm transition-colors hover:text-paper ${active === id ? "text-paper" : "text-muted-dark"}`}
+                aria-current={on ? "page" : undefined}
+                className={`text-sm transition-colors hover:text-paper ${on ? "text-paper" : "text-muted-dark"}`}
               >
                 {n.label}
               </a>

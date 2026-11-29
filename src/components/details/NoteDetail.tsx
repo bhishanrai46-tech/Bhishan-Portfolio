@@ -17,7 +17,7 @@ export function NoteDetail({ slug }: { slug: string }) {
     <>
       <section className="on-dark bg-ink pb-16 pt-32 text-paper md:pt-40">
         <div className="mx-auto max-w-3xl px-6 md:px-10">
-          <Link href="/#notes" className="inline-flex items-center gap-2 text-sm text-muted-dark hover:text-paper">
+          <Link href="/notes" className="inline-flex items-center gap-2 text-sm text-muted-dark hover:text-paper">
             <ArrowLeft size={16} aria-hidden /> {content.labels.allNotes}
           </Link>
           <p className="eyebrow mt-10 text-bronze">
