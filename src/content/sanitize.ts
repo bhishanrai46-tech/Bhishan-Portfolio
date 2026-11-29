@@ -29,6 +29,10 @@ export function sanitizeContent(raw: unknown): Content {
   for (const k of known) if (!saved.some((s) => s.id === k.id)) saved.push(structuredClone(k));
   out.sections = saved;
 
+  // A wrong channel address was briefly the default; replace it if it was saved.
+  const site = out.site as Record<string, unknown>;
+  if (site.youtube === "https://www.youtube.com/@bhishanrai") site.youtube = (defaults.site as Record<string, unknown>).youtube;
+
   out.theme = sanitizeTheme(out.theme);
   return out as unknown as Content;
 }

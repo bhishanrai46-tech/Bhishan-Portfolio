@@ -19,7 +19,7 @@ export const defaultContent: Content = {
     email: "bhishanrai46@gmail.com",
     linkedin: "https://linkedin.com/in/bhishanrai",
     github: "https://github.com/bhishanrai46-tech",
-    youtube: "https://www.youtube.com/@bhishanrai",
+    youtube: "https://www.youtube.com/channel/UCz2kQf1lKW3RENRF7RaD0AA",
     instagram: "https://www.instagram.com/bhishan_rai/",
     cv: "/Bhishan_Rai_Resume.docx",
     portrait: "",
