@@ -32,7 +32,7 @@ export function Nav() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open || pathname !== "/" ? "border-b border-line-dark bg-ink/90 backdrop-blur" : "bg-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10">
-        <a href="/" className="display text-2xl text-paper" aria-label={`${site.name}, home`}>
+        <a href="/" className="display inline-flex min-h-11 items-center text-2xl text-paper" aria-label={`${site.name}, home`}>
           {site.shortName}
           <span className="text-bronze">.</span>
         </a>
@@ -72,7 +72,7 @@ export function Nav() {
           >
             <Download size={15} aria-hidden /> {labels.downloadCv}
           </ELink>
-          <button type="button" className="p-2 text-paper lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          <button type="button" className="-mr-2 p-3 text-paper lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>

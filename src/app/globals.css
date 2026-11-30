@@ -18,11 +18,12 @@
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: clip; overflow-wrap: break-word; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--color-bronze); color: #fff; }
 
 .display { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.02em; line-height: 0.98; }
-.eyebrow { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
 .hairline { border-color: var(--color-line); }
 .on-dark .hairline { border-color: var(--color-line-dark); }
 
@@ -31,6 +32,12 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Phones: keep the smallest text readable and give links a finger-sized target. */
+@media (max-width: 640px) {
+  .text-xs { font-size: 0.8125rem; line-height: 1.3rem; }
+  .eyebrow { letter-spacing: 0.14em; }
 }
 
 /* ---- Creator mode ---- */

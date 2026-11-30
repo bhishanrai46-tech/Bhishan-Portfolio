@@ -30,15 +30,15 @@ export function Section({ id, tone = "light", children }: { id: SectionId; tone?
   const muted = tone === "dark" ? "text-muted-dark" : "text-muted";
 
   return (
-    <section id={id} className={`${bg} py-24 md:py-32 ${off ? "opacity-60" : ""}`}>
+    <section id={id} className={`${bg} py-16 md:py-32 ${off ? "opacity-60" : ""}`}>
       {off && <HiddenBadge />}
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <Reveal>
           <T path={`${base}.eyebrow`} as="p" className={`eyebrow ${accent}`} placeholder="Small label" />
-          <T path={`${base}.title`} as="h2" className="display mt-4 block max-w-4xl text-5xl md:text-7xl" placeholder="Section title" />
-          <T path={`${base}.intro`} as="p" multiline className={`mt-6 block max-w-2xl text-lg leading-relaxed ${muted}`} placeholder="Add a short intro (optional)" />
+          <T path={`${base}.title`} as="h2" className="display mt-4 block max-w-4xl text-[2.6rem] sm:text-5xl md:text-7xl" placeholder="Section title" />
+          <T path={`${base}.intro`} as="p" multiline className={`mt-5 block max-w-2xl text-base leading-relaxed sm:text-lg md:mt-6 ${muted}`} placeholder="Add a short intro (optional)" />
         </Reveal>
-        <div className="mt-14 md:mt-20">{children}</div>
+        <div className="mt-10 md:mt-20">{children}</div>
       </div>
     </section>
   );

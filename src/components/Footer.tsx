@@ -9,7 +9,7 @@ export function Footer() {
   const items = useNavItems();
   const { site } = content;
   return (
-    <footer className="on-dark border-t border-line-dark bg-ink py-12 text-paper">
+    <footer className="on-dark border-t border-line-dark bg-ink py-10 text-paper md:py-12">
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 md:flex-row md:items-start md:justify-between md:px-10">
         <div>
           <p className="display text-3xl">
@@ -19,10 +19,10 @@ export function Footer() {
           <p className="mt-2 max-w-xs text-sm text-muted-dark">{site.title}</p>
         </div>
         <nav aria-label="Footer">
-          <ul className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm text-muted-dark">
+          <ul className="grid grid-cols-2 gap-x-10 gap-y-0 text-sm text-muted-dark">
             {items.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="hover:text-paper">
+                <a href={n.href} className="inline-block py-2.5 hover:text-paper">
                   {n.label}
                 </a>
               </li>

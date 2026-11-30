@@ -52,7 +52,7 @@ export function ProjectCard({ index, featured }: { index: number; featured?: boo
           ))}
         </ul>
 
-        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls={panelId} className="mt-6 inline-flex items-center gap-2 self-start text-sm text-paper hover:text-bronze">
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls={panelId} className="mt-4 inline-flex min-h-11 items-center gap-2 self-start text-sm text-paper hover:text-bronze">
           {open ? <Minus size={16} aria-hidden /> : <Plus size={16} aria-hidden />}
           {open ? content.labels.hideDetails : content.labels.quickDetails}
         </button>

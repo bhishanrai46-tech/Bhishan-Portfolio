@@ -40,7 +40,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
+    <form onSubmit={onSubmit} className="w-full min-w-0 space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block text-sm">
           Name

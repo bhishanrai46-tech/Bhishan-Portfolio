@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { ImagePlus, Trash2 } from "lucide-react";
 import type { Shape } from "@/content/types";
 import { safeSrc } from "@/lib/url";
@@ -19,6 +20,7 @@ export function Media({
   priority,
   shape,
   fit = "cover",
+  sizes = "(max-width: 768px) 100vw, 50vw",
 }: {
   src?: string;
   path?: string; // content path of the image address, enables uploading
@@ -28,6 +30,7 @@ export function Media({
   priority?: boolean;
   shape?: Shape; // picture shape; "auto" keeps the photo's own proportions
   fit?: "cover" | "contain"; // cover fills the shape (may crop), contain shows the whole photo
+  sizes?: string; // how wide the picture is on screen, so phones download a smaller file
 }) {
   const { editing, set, upload } = useContent();
   const input = useRef<HTMLInputElement>(null);
@@ -35,6 +38,8 @@ export function Media({
   const [error, setError] = useState("");
   const url = safeSrc(src);
   const natural = shape === "auto" && !!url;
+  const ours = url.startsWith("/"); // photos you upload are resized and cached by the site; other addresses are shown as they are
+  const fitClass = fit === "contain" ? "object-contain" : "object-cover";
   const shapeClass = shape === "square" ? "aspect-square" : shape === "landscape" ? "aspect-[4/3]" : shape === "portrait" ? "aspect-[3/4]" : shape === "wide" ? "aspect-video" : shape === "auto" && !url ? "aspect-[4/3]" : "";
 
   async function onFile(file?: File) {
@@ -52,8 +57,14 @@ export function Media({
   }
 
   return (
-    <div className={`relative overflow-hidden ${natural ? "" : "bg-ink-2"} ${shapeClass} ${className}`}>
-      {url ? (
+    <div className={`relative overflow-hidden ${natural ? "" : "bg-ink-2"} ${shapeClass} ${!url && !editing ? "max-md:hidden" : ""} ${className}`}>
+      {url && ours ? (
+        natural ? (
+          <Image src={url} alt={alt} width={1600} height={1200} sizes={sizes} priority={priority} unoptimized={url.endsWith(".gif")} className="block h-auto w-full" />
+        ) : (
+          <Image src={url} alt={alt} fill sizes={sizes} priority={priority} unoptimized={url.endsWith(".gif")} className={fitClass} />
+        )
+      ) : url ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={url}
@@ -61,7 +72,7 @@ export function Media({
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
           decoding="async"
-          className={natural ? "block h-auto w-full" : `absolute inset-0 h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"}`}
+          className={natural ? "block h-auto w-full" : `absolute inset-0 h-full w-full ${fitClass}`}
         />
       ) : (
         <div

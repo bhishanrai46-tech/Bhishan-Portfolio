@@ -31,13 +31,13 @@ export function ProjectDetail({ slug }: { slug: string }) {
             <T path="labels.projectLabel" /> <T path={`${base}.number`} placeholder="01" /> · <T path={`${base}.status`} placeholder="Status" />
             {p.draft && <span className="ml-3 border border-bronze px-2 py-0.5">Draft: hidden from visitors</span>}
           </p>
-          <T path={`${base}.title`} as="h1" className="display mt-4 block max-w-5xl text-5xl md:text-8xl" placeholder="Project title" />
+          <T path={`${base}.title`} as="h1" className="display mt-4 block max-w-5xl text-[2.6rem] sm:text-5xl md:text-8xl" placeholder="Project title" />
           <T path={`${base}.tagline`} as="p" multiline className="mt-6 block max-w-2xl text-xl text-muted-dark" placeholder="One-line summary" />
         </div>
       </section>
 
       <div className="mx-auto -mt-px max-w-7xl px-6 md:px-10">
-        <Media src={p.image} path={`${base}.image`} alt={p.title} label={`Project ${p.number} image`} className="aspect-[21/9] w-full" priority />
+        <Media src={p.image} path={`${base}.image`} alt={p.title} label={`Project ${p.number} image`} className="aspect-[16/9] w-full sm:aspect-[21/9]" priority sizes="100vw" />
       </div>
 
       <section className="bg-paper py-20 md:py-28">

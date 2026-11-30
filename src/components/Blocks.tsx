@@ -133,6 +133,7 @@ export function Blocks({ path }: { path: string }) {
                     className="w-full"
                     shape={shapeOf(b.shape, "wide")}
                     fit={fitOf(b.fit)}
+                    sizes="(max-width: 768px) 100vw, 800px"
                   />
                   <T path={`${here}.caption`} as="figcaption" className="mt-2 block text-sm opacity-70" placeholder="Caption (optional)" />
                 </div>
@@ -188,7 +189,7 @@ function Gallery({ block, path }: { block: Extract<Block, { type: "gallery" }>; 
         {images.map((im, i) => (
           <figure key={i} className="relative">
             <ItemControls path={`${path}.images`} index={i} count={images.length} className="left-2 top-12" />
-            <Media src={im.src} path={`${path}.images.${i}.src`} alt={im.caption || `Photo ${i + 1}`} label="Click to add photo" className="w-full" shape={shape} fit={fit} />
+            <Media src={im.src} path={`${path}.images.${i}.src`} alt={im.caption || `Photo ${i + 1}`} label="Click to add photo" className="w-full" shape={shape} fit={fit} sizes={`(max-width: 640px) ${cols >= 3 ? 50 : 100}vw, ${Math.round(100 / cols)}vw`} />
             <T path={`${path}.images.${i}.caption`} as="figcaption" className="mt-2 block text-sm opacity-70" placeholder="Caption (optional)" />
           </figure>
         ))}

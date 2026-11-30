@@ -11,8 +11,8 @@ export function Hero() {
   const { content } = useContent();
   const { site, labels } = content;
   return (
-    <section id="home" className="on-dark relative flex min-h-screen items-center overflow-hidden bg-ink pb-20 pt-28 text-paper">
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-6 md:px-10 lg:grid-cols-[1.35fr_1fr]">
+    <section id="home" className="on-dark relative flex min-h-screen items-center overflow-hidden bg-ink pb-16 pt-24 md:pb-20 md:pt-28 text-paper">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 md:gap-14 md:px-10 lg:grid-cols-[1.35fr_1fr]">
         <div>
           <Reveal>
             <p className="eyebrow flex items-center gap-2 text-bronze">
@@ -23,7 +23,7 @@ export function Hero() {
             <h1 className="mt-5 text-[clamp(1.1rem,2vw,1.35rem)] font-normal text-muted-dark">
               <T path="site.name" placeholder="Your name" />
             </h1>
-            <p className="display mt-3 text-[clamp(2.8rem,6.2vw,5.6rem)]">
+            <p className="display mt-3 text-[clamp(2.5rem,6.2vw,5.6rem)]">
               {site.headline.map((_, i) => (
                 <T key={i} path={`site.headline.${i}`} className={`block ${i === 2 ? "text-bronze" : ""}`} placeholder="Headline line" />
               ))}
@@ -34,23 +34,23 @@ export function Hero() {
             <T path="site.intro" as="p" multiline className="mt-5 block max-w-xl text-lg leading-relaxed text-muted-dark" placeholder="A short introduction" />
           </Reveal>
           <Reveal delay={0.24}>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ELink href="/projects" className="bg-bronze px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-paper">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap md:mt-9">
+              <ELink href="/projects" className="col-span-2 flex min-h-12 items-center justify-center bg-bronze px-6 py-3.5 text-center text-sm font-medium text-ink transition-colors hover:bg-paper sm:inline-flex">
                 <T path="hero.primary" placeholder="Button" />
               </ELink>
-              <ELink href="/about" className="border border-line-dark px-6 py-3.5 text-sm text-paper transition-colors hover:border-paper">
+              <ELink href="/about" className="flex min-h-12 items-center justify-center border border-line-dark px-4 py-3.5 text-center text-sm text-paper transition-colors hover:border-paper sm:inline-flex sm:px-6">
                 <T path="hero.secondary" placeholder="Button" />
               </ELink>
-              <ELink href={site.cv} download className="inline-flex items-center gap-2 border border-line-dark px-6 py-3.5 text-sm text-paper transition-colors hover:border-paper">
+              <ELink href={site.cv} download className="flex min-h-12 items-center justify-center gap-2 border border-line-dark px-4 py-3.5 text-center text-sm text-paper sm:inline-flex sm:px-6 transition-colors hover:border-paper">
                 <Download size={15} aria-hidden /> <T path="labels.downloadCv" placeholder="Button" />
               </ELink>
             </div>
           </Reveal>
         </div>
 
-        <Reveal delay={0.2} className="mx-auto w-full max-w-md lg:max-w-none">
+        <Reveal delay={0.2} className="mx-auto w-full max-w-[19rem] sm:max-w-md lg:max-w-none">
           <div className="relative">
-            <Media src={site.portrait} path="site.portrait" alt={`Portrait of ${site.name}`} label="Portrait photo" className="aspect-[4/5] w-full" priority />
+            <Media src={site.portrait} path="site.portrait" alt={`Portrait of ${site.name}`} label="Portrait photo" className="aspect-[4/5] w-full" priority sizes="(max-width: 1024px) 80vw, 40vw" />
             <div className="pointer-events-none absolute -bottom-3 -right-3 -z-10 h-full w-full border border-bronze" />
           </div>
         </Reveal>

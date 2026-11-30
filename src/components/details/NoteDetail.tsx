@@ -24,7 +24,7 @@ export function NoteDetail({ slug }: { slug: string }) {
             <T path={`${base}.category`} placeholder="Category" /> · <T path={`${base}.date`} placeholder="Date" /> · <T path={`${base}.readTime`} placeholder="Read time" />
             {n.draft && <span className="ml-3 border border-bronze px-2 py-0.5">Draft: hidden from visitors</span>}
           </p>
-          <T path={`${base}.title`} as="h1" className="display mt-4 block text-5xl md:text-7xl" placeholder="Article title" />
+          <T path={`${base}.title`} as="h1" className="display mt-4 block text-[2.6rem] sm:text-5xl md:text-7xl" placeholder="Article title" />
         </div>
       </section>
       <article className="bg-paper py-16 md:py-24">

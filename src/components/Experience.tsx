@@ -19,7 +19,7 @@ export function Experience() {
               <p className="eyebrow text-bronze">
                 <T path="labels.currentPosition" />
               </p>
-              <h3 className="display mt-3 text-4xl md:text-6xl">
+              <h3 className="display mt-3 text-3xl sm:text-4xl md:text-6xl">
                 <T path="experience.current.role" placeholder="Job title" />
               </h3>
               <p className="mt-3 text-lg text-muted-dark">

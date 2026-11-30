@@ -49,14 +49,14 @@ async function shrinkImage(file: File): Promise<File> {
   if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
   try {
     const bmp = await createImageBitmap(file);
-    const max = 2000;
+    const max = 1600;
     const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
     if (scale === 1 && file.size < 900_000) return file;
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(bmp.width * scale);
     canvas.height = Math.round(bmp.height * scale);
     canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    const blob: Blob | null = await new Promise((r) => canvas.toBlob(r, "image/webp", 0.86));
+    const blob: Blob | null = await new Promise((r) => canvas.toBlob(r, "image/webp", 0.82));
     if (!blob || blob.size >= file.size) return file;
     return new File([blob], "image.webp", { type: "image/webp" });
   } catch {
