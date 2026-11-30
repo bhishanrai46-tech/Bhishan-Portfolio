@@ -29,8 +29,11 @@ export function sanitizeContent(raw: unknown): Content {
   for (const k of known) if (!saved.some((s) => s.id === k.id)) saved.push(structuredClone(k));
   out.sections = saved.map((s) => ({ ...s, blocks: Array.isArray(s.blocks) ? s.blocks : [] }));
 
-  // A wrong channel address was briefly the default; replace it if it was saved.
   const site = out.site as Record<string, unknown>;
+  // The CV is now a PDF; replace the old Word file path if it was saved.
+  if (site.cv === "/Bhishan_Rai_Resume.docx") site.cv = (defaults.site as Record<string, unknown>).cv;
+
+  // A wrong channel address was briefly the default; replace it if it was saved.
   if (site.youtube === "https://www.youtube.com/@bhishanrai") site.youtube = (defaults.site as Record<string, unknown>).youtube;
 
   out.theme = sanitizeTheme(out.theme);
