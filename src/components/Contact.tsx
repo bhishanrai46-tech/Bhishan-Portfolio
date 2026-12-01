@@ -42,28 +42,28 @@ export function Contact() {
               <dd className="mt-2 space-y-1 text-muted-dark [overflow-wrap:anywhere]">
                 {site.linkedin && (
                   <p>
-                    <a href={safeHref(site.linkedin)} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 hover:text-paper">
+                    <a href={safeHref(site.linkedin)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-paper">
                       {site.linkedin.replace(/^https?:\/\/(www\.)?/, "")}
                     </a>
                   </p>
                 )}
                 {site.github && (
                   <p>
-                    <a href={safeHref(site.github)} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 hover:text-paper">
+                    <a href={safeHref(site.github)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-paper">
                       {site.github.replace(/^https?:\/\/(www\.)?/, "")}
                     </a>
                   </p>
                 )}
                 {site.youtube && (
                   <p>
-                    <a href={safeHref(site.youtube)} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 hover:text-paper">
+                    <a href={safeHref(site.youtube)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-paper">
                       {site.youtube.replace(/^https?:\/\/(www\.)?/, "")}
                     </a>
                   </p>
                 )}
                 {site.instagram && (
                   <p>
-                    <a href={safeHref(site.instagram)} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 hover:text-paper">
+                    <a href={safeHref(site.instagram)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-paper">
                       {site.instagram.replace(/^https?:\/\/(www\.)?/, "")}
                     </a>
                   </p>

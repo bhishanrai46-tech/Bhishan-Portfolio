@@ -30,6 +30,7 @@ export function Nav() {
   }, [open]);
 
   return (
+    <>
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open || pathname !== "/" ? "border-b border-line-dark bg-ink/90 backdrop-blur" : "bg-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10">
         <a href="/" className="display inline-flex min-h-11 items-center text-2xl text-paper" aria-label={`${site.name}, home`}>
@@ -83,20 +84,21 @@ export function Nav() {
         </div>
       </div>
 
+    </header>
       {open && (
-        <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-ink px-6 pb-24 pt-6 lg:hidden">
-          <ul className="space-y-1">
+        <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-ink px-6 pb-24 pt-2 lg:hidden">
+          <ul>
             {items.map((n) => (
-              <li key={n.href} className="flex items-center justify-between border-b border-line-dark">
-                <a href={n.href} onClick={() => setOpen(false)} className="display block flex-1 py-4 text-4xl text-paper">
+              <li key={n.href} className="flex items-center justify-between border-b border-line-dark/70">
+                <a href={n.href} onClick={() => setOpen(false)} aria-current={n.href === pathname ? "page" : undefined} className={`block min-h-12 flex-1 py-3 text-lg ${n.href === pathname ? "text-bronze" : "text-paper"}`}>
                   {n.label}
                 </a>
                 {editing && n.kind !== "home" && (
                   <span data-creator-ui className="flex gap-1">
-                    <button type="button" aria-label={`Move ${n.label} earlier`} disabled={!items.canMove(n, -1)} onClick={() => items.moveItem(n, -1)} className="border border-white/25 p-2 text-white disabled:opacity-30">
+                    <button type="button" aria-label={`Move ${n.label} earlier`} disabled={!items.canMove(n, -1)} onClick={() => items.moveItem(n, -1)} className="flex h-11 w-11 items-center justify-center border border-white/25 text-white disabled:opacity-30">
                       <ChevronUp size={16} />
                     </button>
-                    <button type="button" aria-label={`Move ${n.label} later`} disabled={!items.canMove(n, 1)} onClick={() => items.moveItem(n, 1)} className="border border-white/25 p-2 text-white disabled:opacity-30">
+                    <button type="button" aria-label={`Move ${n.label} later`} disabled={!items.canMove(n, 1)} onClick={() => items.moveItem(n, 1)} className="flex h-11 w-11 items-center justify-center border border-white/25 text-white disabled:opacity-30">
                       <ChevronDown size={16} />
                     </button>
                   </span>
@@ -105,12 +107,12 @@ export function Nav() {
             ))}
           </ul>
           {!editing && (
-            <a href={site.cv} download className="mt-8 inline-flex items-center gap-2 border border-bronze px-5 py-3 text-paper">
+            <a href={site.cv} download className="mt-6 flex min-h-12 items-center justify-center gap-2 border border-bronze px-5 text-sm text-paper">
               <Download size={16} aria-hidden /> {labels.downloadCv}
             </a>
           )}
         </nav>
       )}
-    </header>
+    </>
   );
 }

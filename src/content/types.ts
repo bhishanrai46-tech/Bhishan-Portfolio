@@ -124,5 +124,7 @@ export type Content = {
   pages: PageDoc[];
   contact: { headlineA: string; headlineB: string };
   labels: Record<string, string>;
+  /** Order of menu entries (hrefs), so custom pages can sit between sections. */
+  menuOrder?: string[];
   theme: Theme;
 };

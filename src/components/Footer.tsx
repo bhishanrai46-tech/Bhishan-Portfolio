@@ -22,7 +22,7 @@ export function Footer() {
           <ul className="grid grid-cols-2 gap-x-10 gap-y-0 text-sm text-muted-dark">
             {items.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="inline-block py-2.5 hover:text-paper">
+                <a href={n.href} className="inline-flex min-h-11 items-center hover:text-paper">
                   {n.label}
                 </a>
               </li>

@@ -241,8 +241,15 @@ function SectionsPanel() {
       const a = [...c.sections];
       const j = i + d;
       if (j < 0 || j >= a.length) return c;
+      const [hi, hj] = [`/${a[i].id}`, `/${a[j].id}`];
       [a[i], a[j]] = [a[j], a[i]];
-      return { ...c, sections: a };
+      const mo = c.menuOrder ? [...c.menuOrder] : undefined;
+      if (mo) {
+        const x = mo.indexOf(hi);
+        const y = mo.indexOf(hj);
+        if (x >= 0 && y >= 0) [mo[x], mo[y]] = [mo[y], mo[x]];
+      }
+      return { ...c, sections: a, menuOrder: mo };
     });
   return (
     <div>
