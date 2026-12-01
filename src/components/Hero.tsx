@@ -11,9 +11,9 @@ export function Hero() {
   const { content } = useContent();
   const { site, labels } = content;
   return (
-    <section id="home" className="on-dark relative flex min-h-screen items-center overflow-hidden bg-ink pb-16 pt-24 md:pb-20 md:pt-28 text-paper">
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 md:gap-14 md:px-10 lg:grid-cols-[1.35fr_1fr]">
-        <div>
+    <section id="home" className="on-dark relative flex items-center overflow-hidden bg-ink pb-14 pt-20 md:min-h-screen md:pb-20 md:pt-28 text-paper">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-6 md:gap-14 md:px-10 lg:grid-cols-[1.35fr_1fr]">
+        <div className="order-2 lg:order-1">
           <Reveal>
             <p className="eyebrow flex items-center gap-2 text-bronze">
               <MapPin size={14} aria-hidden /> <T path="site.location" placeholder="Location" />
@@ -48,9 +48,9 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.2} className="mx-auto w-full max-w-[19rem] sm:max-w-md lg:max-w-none">
+        <Reveal delay={0.2} className="order-1 mx-auto w-full max-w-[10.5rem] sm:max-w-xs lg:order-2 lg:max-w-none">
           <div className="relative">
-            <Media src={site.portrait} path="site.portrait" alt={`Portrait of ${site.name}`} label="Portrait photo" className="aspect-[4/5] w-full" priority sizes="(max-width: 1024px) 80vw, 40vw" />
+            <Media src={site.portrait} path="site.portrait" alt={`Portrait of ${site.name}`} label="Portrait photo" className="aspect-[4/5] w-full" priority sizes="(max-width: 640px) 170px, (max-width: 1024px) 320px, 40vw" />
             <div className="pointer-events-none absolute -bottom-3 -right-3 -z-10 h-full w-full border border-bronze" />
           </div>
         </Reveal>

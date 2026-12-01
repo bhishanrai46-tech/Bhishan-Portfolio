@@ -37,6 +37,11 @@ export function Nav() {
           <span className="text-bronze">.</span>
         </a>
 
+        {(() => {
+          const cur = items.find((n) => n.href !== "/" && (pathname === n.href || pathname.startsWith(`${n.href}/`)));
+          return cur ? <span className="eyebrow min-w-0 flex-1 truncate px-3 text-center text-paper/80 lg:hidden">{cur.label}</span> : null;
+        })()}
+
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
           {items.map((n) => {
             const on = n.href === "/" ? pathname === "/" : pathname === n.href || pathname.startsWith(`${n.href}/`);

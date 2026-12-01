@@ -15,18 +15,19 @@ export function HomeIndex() {
         <Reveal>
           <p className="eyebrow text-bronze">Explore</p>
         </Reveal>
-        <ul className="mt-8 grid grid-cols-2 gap-px border border-line-dark bg-line-dark lg:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-px border border-line-dark bg-line-dark sm:grid-cols-2 sm:mt-8 lg:grid-cols-3">
           {pages.map((s, i) => (
             <li key={s.id} className="bg-ink">
-              <Link href={`/${s.id}`} className="group flex h-full flex-col justify-between gap-6 p-4 transition-colors hover:bg-ink-2 sm:p-6 md:gap-8 md:p-8">
-                <span className="flex items-start justify-between">
-                  <span className="eyebrow text-muted-dark">{String(i + 1).padStart(2, "0")}</span>
-                  <ArrowUpRight size={18} className="text-bronze transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-                </span>
-                <span className="display text-2xl leading-tight sm:text-3xl md:text-4xl">
+              <Link href={`/${s.id}`} className="group flex min-h-[4.25rem] items-center gap-4 p-4 transition-colors hover:bg-ink-2 active:bg-ink-2 sm:min-h-32 sm:flex-col sm:items-stretch sm:justify-between sm:gap-6 sm:p-6 md:min-h-40 md:p-8">
+                <span className="eyebrow w-7 shrink-0 text-muted-dark sm:w-auto">{String(i + 1).padStart(2, "0")}</span>
+                <span className="display min-w-0 flex-1 text-2xl leading-tight sm:flex-none sm:text-3xl md:text-4xl">
                   {s.label}
                   {!s.visible && <span className="ml-2 text-xs text-bronze">(hidden)</span>}
                 </span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-line-dark text-bronze transition-colors group-hover:border-bronze sm:hidden">
+                  <ArrowUpRight size={18} aria-hidden />
+                </span>
+                <ArrowUpRight size={20} className="hidden text-bronze transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:order-first sm:ml-auto sm:block" aria-hidden />
               </Link>
             </li>
           ))}
